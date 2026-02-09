@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concurrency Lab | Juspay Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="dashboard">
+        <header>
+            <h1>Concurrency System Lab</h1>
+            <div class="status-badge" id="system-status">System Active</div>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card glass">
+                <h3>Total Produced</h3>
+                <p id="stat-produced">0</p>
+            </div>
+            <div class="stat-card glass">
+                <h3>Total Processed</h3>
+                <p id="stat-consumed">0</p>
+            </div>
+            <div class="stat-card glass">
+                <h3>Buffer Utilization</h3>
+                <div class="buffer-bar-container">
+                    <div class="buffer-bar" id="buffer-progress"></div>
+                </div>
+                <p id="buffer-text">0 / 10</p>
+            </div>
+        </section>
+
+        <section class="monitors">
+            <div class="monitor-column glass">
+                <h2>Producers</h2>
+                <div id="producer-list" class="actor-list"></div>
+            </div>
+            <div class="monitor-column glass">
+                <h2>Consumers</h2>
+                <div id="consumer-list" class="actor-list"></div>
+            </div>
+        </section>
+
+        <section class="logs-section glass">
+            <h2>Real-time Events</h2>
+            <div id="log-container" class="log-stream"></div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
