@@ -1,6 +1,6 @@
-package com.juspay.concurrency.buffer;
+package com.lab.concurrency.buffer;
 
-import com.juspay.concurrency.model.Transaction;
+import com.lab.concurrency.model.Transaction;
 import java.util.LinkedList;
 import java.util.Queue;
 
@@ -22,16 +22,16 @@ public class BoundedBuffer {
      * Adds a transaction to the buffer. Blocks if the buffer is full.
      */
     public synchronized void put(Transaction transaction) throws InterruptedException {
-        com.juspay.concurrency.monitor.Monitor.getInstance().addLog("[PRODUCER] Checking buffer...");
+        com.lab.concurrency.monitor.Monitor.getInstance().addLog("[PRODUCER] Checking buffer...");
         while (buffer.size() == capacity) {
             System.out.println("[PRODUCER] Buffer Full. Waiting...");
-            com.juspay.concurrency.monitor.Monitor.getInstance().addLog("[PRODUCER] Buffer Full. Waiting...");
+            com.lab.concurrency.monitor.Monitor.getInstance().addLog("[PRODUCER] Buffer Full. Waiting...");
             wait();
         }
 
         buffer.add(transaction);
-        com.juspay.concurrency.monitor.Monitor.getInstance().updateBuffer(buffer.size(), capacity);
-        com.juspay.concurrency.monitor.Monitor.getInstance().incrementProduced();
+        com.lab.concurrency.monitor.Monitor.getInstance().updateBuffer(buffer.size(), capacity);
+        com.lab.concurrency.monitor.Monitor.getInstance().incrementProduced();
         System.out.println("[PRODUCER] Added Transaction: " + transaction.getId() + " | Buffer Size: " + buffer.size());
 
         // Notify all waiting consumers that data is available
@@ -43,16 +43,16 @@ public class BoundedBuffer {
      * empty.
      */
     public synchronized Transaction take() throws InterruptedException {
-        com.juspay.concurrency.monitor.Monitor.getInstance().addLog("[CONSUMER] Checking buffer...");
+        com.lab.concurrency.monitor.Monitor.getInstance().addLog("[CONSUMER] Checking buffer...");
         while (buffer.isEmpty()) {
             System.out.println("[CONSUMER] Buffer Empty. Waiting...");
-            com.juspay.concurrency.monitor.Monitor.getInstance().addLog("[CONSUMER] Buffer Empty. Waiting...");
+            com.lab.concurrency.monitor.Monitor.getInstance().addLog("[CONSUMER] Buffer Empty. Waiting...");
             wait();
         }
 
         Transaction transaction = buffer.poll();
-        com.juspay.concurrency.monitor.Monitor.getInstance().updateBuffer(buffer.size(), capacity);
-        com.juspay.concurrency.monitor.Monitor.getInstance().incrementConsumed();
+        com.lab.concurrency.monitor.Monitor.getInstance().updateBuffer(buffer.size(), capacity);
+        com.lab.concurrency.monitor.Monitor.getInstance().incrementConsumed();
         System.out
                 .println("[CONSUMER] Removed Transaction: " + transaction.getId() + " | Buffer Size: " + buffer.size());
 

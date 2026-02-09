@@ -1,7 +1,7 @@
-package com.juspay.concurrency.consumer;
+package com.lab.concurrency.consumer;
 
-import com.juspay.concurrency.buffer.BoundedBuffer;
-import com.juspay.concurrency.model.Transaction;
+import com.lab.concurrency.buffer.BoundedBuffer;
+import com.lab.concurrency.model.Transaction;
 import java.util.Random;
 
 /**
@@ -22,11 +22,11 @@ public class PaymentConsumer implements Runnable {
     public void run() {
         try {
             while (!Thread.currentThread().isInterrupted()) {
-                com.juspay.concurrency.monitor.Monitor.getInstance().updateConsumer(consumerId, "WAITING");
+                com.lab.concurrency.monitor.Monitor.getInstance().updateConsumer(consumerId, "WAITING");
                 Transaction transaction = buffer.take();
 
                 System.out.println("[Consumer-" + consumerId + "] Processing " + transaction.getId());
-                com.juspay.concurrency.monitor.Monitor.getInstance().updateConsumer(consumerId, "PROCESSING");
+                com.lab.concurrency.monitor.Monitor.getInstance().updateConsumer(consumerId, "PROCESSING");
 
                 // Simulate backend processing time (e.g., bank latency)
                 Thread.sleep(random.nextInt(2000) + 1000);

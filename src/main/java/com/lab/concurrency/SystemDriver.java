@@ -1,9 +1,9 @@
-package com.juspay.concurrency;
+package com.lab.concurrency;
 
-import com.juspay.concurrency.buffer.BoundedBuffer;
-import com.juspay.concurrency.consumer.PaymentConsumer;
-import com.juspay.concurrency.monitor.RestServer;
-import com.juspay.concurrency.producer.TransactionProducer;
+import com.lab.concurrency.buffer.BoundedBuffer;
+import com.lab.concurrency.consumer.PaymentConsumer;
+import com.lab.concurrency.monitor.RestServer;
+import com.lab.concurrency.producer.TransactionProducer;
 
 import java.io.IOException;
 import java.util.concurrent.ExecutorService;
@@ -22,7 +22,7 @@ public class SystemDriver {
     private static final int PORT = 8081;
 
     public static void main(String[] args) {
-        System.out.println("=== Starting Juspay-Aligned Concurrency System ===");
+        System.out.println("=== Starting Production-Grade Concurrency System ===");
         System.out.println("Config: Producers=" + PRODUCER_COUNT + ", Consumers=" + CONSUMER_COUNT + ", Buffer="
                 + BUFFER_CAPACITY);
 

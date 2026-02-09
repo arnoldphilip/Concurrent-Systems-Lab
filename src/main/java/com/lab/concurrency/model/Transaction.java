@@ -1,4 +1,4 @@
-package com.juspay.concurrency.model;
+package com.lab.concurrency.model;
 
 import java.util.UUID;
 

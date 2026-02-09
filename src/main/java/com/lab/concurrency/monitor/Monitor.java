@@ -1,4 +1,4 @@
-package com.juspay.concurrency.monitor;
+package com.lab.concurrency.monitor;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,4 +1,4 @@
-package com.juspay.concurrency.monitor;
+package com.lab.concurrency.monitor;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;

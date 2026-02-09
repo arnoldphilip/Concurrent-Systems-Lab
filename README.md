@@ -1,6 +1,6 @@
-# Concurrency System Lab - Juspay Aligned
+# Concurrency System Lab - Production-Grade Implementation
 
-This project demonstrates a production-grade Producer-Consumer implementation using Core Java concurrency primitives. It simulates a high-throughput payment processing system where multiple producers generate transactions and multiple consumers process them.
+This project demonstrates a production-grade Producer-Consumer implementation using Core Java concurrency primitives. It simulates a high-throughput system where multiple producers generate transactions and multiple consumers process them.
 
 ## Key Features
 - **Producer-Consumer Pattern**: Implemented from scratch using `synchronized`, `wait()`, and `notifyAll()`.
@@ -21,10 +21,10 @@ From the root directory:
 
 ```bash
 # Compile
-javac -d bin src/main/java/com/juspay/concurrency/model/*.java src/main/java/com/juspay/concurrency/buffer/*.java src/main/java/com/juspay/concurrency/producer/*.java src/main/java/com/juspay/concurrency/consumer/*.java src/main/java/com/juspay/concurrency/*.java
+javac -d bin src/main/java/com/lab/concurrency/model/*.java src/main/java/com/lab/concurrency/buffer/*.java src/main/java/com/lab/concurrency/monitor/*.java src/main/java/com/lab/concurrency/producer/*.java src/main/java/com/lab/concurrency/consumer/*.java src/main/java/com/lab/concurrency/*.java
 
 # Run
-java -cp bin com.juspay.concurrency.SystemDriver
+java -cp bin com.lab.concurrency.SystemDriver
 ```
 
 ## Observations

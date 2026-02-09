@@ -1,7 +1,7 @@
-package com.juspay.concurrency.producer;
+package com.lab.concurrency.producer;
 
-import com.juspay.concurrency.buffer.BoundedBuffer;
-import com.juspay.concurrency.model.Transaction;
+import com.lab.concurrency.buffer.BoundedBuffer;
+import com.lab.concurrency.model.Transaction;
 import java.util.Random;
 
 /**
@@ -21,12 +21,12 @@ public class TransactionProducer implements Runnable {
     public void run() {
         try {
             while (!Thread.currentThread().isInterrupted()) {
-                com.juspay.concurrency.monitor.Monitor.getInstance().updateProducer(producerId, "IDLE");
+                com.lab.concurrency.monitor.Monitor.getInstance().updateProducer(producerId, "IDLE");
                 double amount = 10 + (1000 * random.nextDouble());
                 Transaction transaction = new Transaction(amount);
 
                 System.out.println("[Producer-" + producerId + "] Generating " + transaction);
-                com.juspay.concurrency.monitor.Monitor.getInstance().updateProducer(producerId, "PRODUCING");
+                com.lab.concurrency.monitor.Monitor.getInstance().updateProducer(producerId, "PRODUCING");
                 buffer.put(transaction);
 
                 // Simulate variable production time
